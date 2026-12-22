@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1740" viewBox="0 0 1600 1740" role="img" aria-labelledby="title desc">
+  <title id="title">e-Knockmate OS 30 基盤構造 — CCE と Arrow の合流</title>
+  <desc id="desc">LLM 0.9とOS 30を区別し、概念結晶CCEと高次の関係構造Arrow V30の合流構想、既存接続、未実装箇所を示す。2026年12月22日のGit確認に基づく設計図。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L9,4 L0,8 Z" fill="#334155"/></marker>
+    <marker id="plan" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L9,4 L0,8 Z" fill="#8954aa"/></marker>
+    <marker id="green" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L9,4 L0,8 Z" fill="#087b73"/></marker>
+    <style>
+      text { font-family: "Noto Sans CJK JP", "Hiragino Sans", "Yu Gothic", sans-serif; fill:#182a3b; }
+      .white { fill:#fff; } .muted { fill:#486076; } .teal { fill:#087b73; } .blue { fill:#245790; } .purple { fill:#764096; } .amber { fill:#9a5b12; }
+      .h1 { font-size:45px; font-weight:700; letter-spacing:0.3px; }
+      .h2 { font-size:30px; font-weight:700; }
+      .h3 { font-size:24px; font-weight:700; }
+      .body { font-size:21px; font-weight:400; }
+      .small { font-size:18px; }
+      .tiny { font-size:16px; }
+      .mono { font-family:"Noto Sans Mono CJK JP","Noto Sans CJK JP",monospace; }
+      .card { fill:#fff; stroke:#ccd8e5; stroke-width:2; rx:18; }
+      .existing { stroke:#334155; stroke-width:3; fill:none; marker-end:url(#arrow); }
+      .future { stroke:#8954aa; stroke-width:3; stroke-dasharray:10 7; fill:none; marker-end:url(#plan); }
+      .rel { stroke:#087b73; stroke-width:3; fill:none; marker-end:url(#green); }
+    </style>
+  </defs>
+  <rect width="1600" height="1740" fill="#f1f5f9"/>
+  <rect width="1600" height="172" fill="#182a3b"/>
+  <text x="64" y="69" class="h1 white">e-Knockmate OS 30 の基盤構造</text>
+  <text x="66" y="113" class="white" font-size="27" font-weight="500">CCE × Arrow — 概念と関係を保存したまま、意味と情報を接続する</text>
+  <text x="66" y="147" fill="#b5c8dc" class="tiny" style="fill:#b5c8dc">2026-12-22　現行Git確認 ＋ 次期接続構想　｜　LLM 0.9 と OS 30 は別のバージョン系列</text>
+
+  <!-- Version boundaries -->
+  <rect x="64" y="196" width="716" height="171" class="card"/>
+  <rect x="64" y="196" width="8" height="171" rx="4" fill="#245790"/>
+  <text x="89" y="234" class="h3 blue">e-Knockmate OS 30</text>
+  <text x="89" y="266" class="body">実行環境・参加者・権限・資材・通信の基盤</text>
+  <text x="89" y="296" class="small muted">OSリポジトリ：e-Knockmate-OS</text>
+  <text x="89" y="324" class="small muted">Git確認時は main のみ。30 は次期開発系列。</text>
+  <text x="89" y="351" class="small blue">LLMのモデル世代やArrowの内部版とは独立。</text>
+  <rect x="820" y="196" width="716" height="171" class="card"/>
+  <rect x="820" y="196" width="8" height="171" rx="4" fill="#087b73"/>
+  <text x="845" y="234" class="h3 teal">R17 Native LLM 0.9</text>
+  <text x="845" y="266" class="body">生成・学習・語彙・関係・構造観測の開発系列</text>
+  <text x="845" y="296" class="small muted">R17-Native / work/arrow-v30</text>
+  <text x="845" y="324" class="small muted">Arrow V30.0-pre1 はすでにLLM側に存在。</text>
+  <text x="845" y="351" class="small teal">0.9 は次期版の呼称。重み形式の更新は未確認。</text>
+  <path d="M780 281 H818" stroke="#8954aa" stroke-width="3" stroke-dasharray="7 6"/>
+  <!-- Foundation -->
+  <rect x="64" y="395" width="1472" height="794" rx="22" fill="#ffffff" stroke="#93a8be" stroke-width="2"/>
+  <text x="96" y="440" class="h2">合流の中心：独立した二つの構造</text>
+  <text x="96" y="473" class="small muted">CCEが保持する概念の内部構造と、Arrowが保持する関係・観測の構造を相互参照で結ぶ。</text>
+  <!-- CCE -->
+  <rect x="96" y="495" width="665" height="208" rx="16" fill="#eaf3fb" stroke="#8bb2de" stroke-width="2"/>
+  <text x="120" y="531" class="h3 blue">CCE｜概念結晶エンジン</text>
+  <text x="120" y="566" class="body">概念ID・視点・境界を保持</text>
+  <text x="120" y="598" class="body">Crystal：概念の関係、始点・終点・保存構造</text>
+  <text x="120" y="630" class="body">視点ごとの同一概念の投影・粒子の観測</text>
+  <text x="120" y="674" class="small blue">概念の識別と内側の意味構造を失わない。</text>
+  <!-- Arrow -->
+  <rect x="839" y="495" width="665" height="208" rx="16" fill="#e9f6f3" stroke="#85c8b9" stroke-width="2"/>
+  <text x="863" y="531" class="h3 teal">Arrow V30｜高次の関係・構造</text>
+  <text x="863" y="566" class="body">Graph：関係ID、任意型参照、方向と入れ子</text>
+  <text x="863" y="598" class="body">Group / View：多重所属と観測境界</text>
+  <text x="863" y="630" class="body">Event / Path / Bridge：記録・探索・架橋候補</text>
+  <text x="863" y="674" class="small teal">観測・評価・実作用を関係と同一化しない。</text>
+  <!-- join lines -->
+  <path d="M429 704 V733 H652 V758" class="future"/>
+  <path d="M1171 704 V733 H948 V758" class="future"/>
+  <rect x="642" y="708" width="316" height="40" rx="20" fill="#f5ecfa"/>
+  <text x="800" y="735" text-anchor="middle" class="small purple" font-weight="700">共通化ではなく参照による接続</text>
+  <!-- join frame -->
+  <rect x="144" y="759" width="1312" height="343" rx="20" fill="#faf7fc" stroke="#b89bce" stroke-width="2.5" stroke-dasharray="9 6"/>
+  <text x="176" y="799" class="h3 purple">CCE × Arrow の合流構想</text>
+  <text x="176" y="832" class="body">概念をアローの端点として参照し、アローそのものも次のアローの端点になる。</text>
+  <!-- example: concepts -->
+  <rect x="176" y="858" width="226" height="100" rx="15" fill="#eaf3fb" stroke="#8bb2de" stroke-width="2"/>
+  <text x="289" y="896" text-anchor="middle" class="h3 blue">概念 B</text>
+  <text x="289" y="928" text-anchor="middle" class="small">ID・視点・境界</text>
+  <rect x="535" y="858" width="226" height="100" rx="15" fill="#eaf3fb" stroke="#8bb2de" stroke-width="2"/>
+  <text x="648" y="896" text-anchor="middle" class="h3 blue">概念 C</text>
+  <text x="648" y="928" text-anchor="middle" class="small">ID・視点・境界</text>
+  <path d="M402 912 H530" class="rel"/>
+  <text x="468" y="891" text-anchor="middle" class="small teal">r₁</text>
+  <!-- relation reference expansion -->
+  <path d="M468 926 V985 H815 V914 H847" class="future"/>
+  <rect x="850" y="851" width="575" height="130" rx="14" fill="#fff" stroke="#85c8b9" stroke-width="2"/>
+  <text x="875" y="888" class="h3 teal">r₁ = B → C</text>
+  <text x="875" y="923" class="body">r₂ = A → r₁　　r₃ = C → r₂</text>
+  <text x="875" y="957" class="body">r₄ = D → r₃　＝　D→(C→(A→(B→C)))</text>
+  <text x="176" y="1025" class="body">同じ端点でも、視点・境界・観測・関係IDは独立。入れ子を平坦化しない。</text>
+  <text x="176" y="1063" class="small purple">破線は設計上の合流。CCE固有IDの変換・解決や、LLMへの生成・学習接続はこれから。</text>
+  <!-- adjoining read only interfaces -->
+  <rect x="144" y="1120" width="642" height="47" rx="12" fill="#edf2f7"/>
+  <text x="163" y="1150" class="small">TNS：主体・位置のFrameを読み取り参照できる</text>
+  <rect x="814" y="1120" width="642" height="47" rx="12" fill="#edf2f7"/>
+  <text x="833" y="1150" class="small">PCS（女子／助詞力）：Graph.getとRefを参照可能</text>
+
+  <!-- implementation status -->
+  <text x="64" y="1236" class="h2">Git上の現行接続と、次の接続点</text>
+  <g transform="translate(1000,1217)">
+    <path d="M0 14 H59" class="existing"/>
+    <text x="70" y="20" class="small">実装確認</text>
+    <path d="M236 14 H295" class="future"/>
+    <text x="306" y="20" class="small">構想・未接続</text>
+  </g>
+  <rect x="64" y="1260" width="716" height="260" class="card"/>
+  <text x="88" y="1300" class="h3">旧経路：DSG → Native</text>
+  <rect x="88" y="1322" width="170" height="60" rx="12" fill="#eaf3fb"/>
+  <text x="173" y="1347" text-anchor="middle" class="small">DSG内</text><text x="173" y="1371" text-anchor="middle" class="small">ArrowGraph</text>
+  <path d="M258 1352 H300" class="existing"/>
+  <rect x="303" y="1322" width="168" height="60" rx="12" fill="#eaf3fb"/>
+  <text x="387" y="1359" text-anchor="middle" class="small">CCE View</text>
+  <path d="M471 1352 H517" class="existing"/>
+  <rect x="520" y="1322" width="235" height="60" rx="12" fill="#edf2f7"/>
+  <text x="637" y="1347" text-anchor="middle" class="small">Native Bridge</text>
+  <text x="637" y="1371" text-anchor="middle" class="tiny">限定した関係ヒント</text>
+  <text x="88" y="1416" class="small">旧CCE Viewは旧グラフを投影する経路。</text>
+  <text x="88" y="1446" class="small">独立したCrystalの全情報を渡すものではない。</text>
+  <text x="88" y="1492" class="small amber">既存ルート・既存重みは非破壊で保持。</text>
+  <rect x="820" y="1260" width="716" height="260" class="card"/>
+  <text x="844" y="1300" class="h3">新経路：V30 観測サイドカー</text>
+  <rect x="844" y="1322" width="168" height="60" rx="12" fill="#edf2f7"/>
+  <text x="928" y="1347" text-anchor="middle" class="small">Native入力</text>
+  <text x="928" y="1371" text-anchor="middle" class="tiny">明示有効化</text>
+  <path d="M1012 1352 H1057" class="existing"/>
+  <rect x="1060" y="1322" width="207" height="60" rx="12" fill="#e9f6f3"/>
+  <text x="1163" y="1347" text-anchor="middle" class="small">Arrow V30</text>
+  <text x="1163" y="1371" text-anchor="middle" class="tiny">原文・構造・未確定</text>
+  <path d="M1267 1352 H1314" class="existing"/>
+  <rect x="1317" y="1322" width="195" height="60" rx="12" fill="#edf2f7"/>
+  <text x="1414" y="1347" text-anchor="middle" class="small">JSONL 追記</text>
+  <text x="1414" y="1371" text-anchor="middle" class="tiny">独立記録</text>
+  <text x="844" y="1416" class="small">V30有効時：旧DSG/CCEの新規関係ヒントを停止。</text>
+  <text x="844" y="1446" class="small">旧DSGの条件フレーム、既存重み・語彙は保持。</text>
+  <text x="844" y="1492" class="small purple">未接続：CCEとの本合流、生成・学習演算への反映。</text>
+
+  <!-- invariant -->
+  <rect x="64" y="1542" width="1472" height="90" rx="16" fill="#182a3b"/>
+  <text x="88" y="1579" class="h3 white">構造保存の原則</text>
+  <text x="88" y="1609" class="small white">対象・関係・観測・評価・実作用を同一化しない。経路があることと意味的合成の成立を区別する。</text>
+
+  <text x="64" y="1663" class="tiny muted">参照：R17-Native / work/arrow-v30 / arrow_v30/DESIGN.md（blob 61e861b）・bridge.py・旧CCE/DSG実装</text>
+  <a xlink:href="https://github.com/ALLELSEUraofS/R17-Native/tree/work/arrow-v30"><text x="64" y="1690" class="tiny blue" text-decoration="underline">R17-Native：work/arrow-v30</text></a>
+  <a xlink:href="https://github.com/ALLELSEUraofS/e-Knockmate-OS"><text x="405" y="1690" class="tiny blue" text-decoration="underline">e-Knockmate-OS</text></a>
+  <text x="64" y="1717" class="tiny muted">圏論的な接続・入れ子の設計図であり、合成公理や関手の成立を証明したものではない。</text>
+</svg>
