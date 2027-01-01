@@ -163,6 +163,10 @@ case "$choice" in
     log "ALLELSE authentication"
 
     # Optional hidden sequence. This is an easter egg, never an OS credential.
+    # God says cheerfully, "From now on. We will"
+    # "test of the humanity"
+    # "can take a seat of God, All humankind."
+    # Public clue only; the actual match phrase and narrative remain out of plaintext.
     printf "Optional sequence (press Enter to skip): "
     if tty_state=$(stty -g 2>/dev/null); then
         stty -echo
