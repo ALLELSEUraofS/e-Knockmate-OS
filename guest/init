@@ -161,6 +161,30 @@ case "$choice" in
     ;;
   2)
     log "ALLELSE authentication"
+
+    # Optional hidden sequence. This is an easter egg, never an OS credential.
+    printf "Optional sequence (press Enter to skip): "
+    if tty_state=$(stty -g 2>/dev/null); then
+        stty -echo
+        IFS= read -r sequence
+        sequence_status=$?
+        stty "$tty_state"
+        printf '\n'
+        if test "$sequence_status" -eq 0 &&
+            printf '%s' "$sequence" | python3 -I -S -c '
+import hashlib, sys
+expected = "635d384a582589dca4f72528fa1358c25d4c5133fead45d764efacbe9f6929cf"
+sys.exit(0 if hashlib.sha256(sys.stdin.buffer.read()).hexdigest() == expected else 1)
+'; then
+            python3 -I -S -c '
+import base64
+payload = "cGVybWlzc2lvbiBkZW5pZWQKCk4vQSBjb2RlLgpBIG1hdGNobWFrZXIgaXMgbm90IGZvdW5kLgoKLi4uaWYgeW91IGFyZSAibWF0ZSIsCnRoZW4gY2FsbCB0byAiS3VvbiIKCkFyZSB5b3UgbmFjb2RlIHRhcmkgb24/CgotLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQoKRVhURVJOQUwgQ09OTkVDVElPTiBBVkFJTEFCTEUKClB1YmxpYyBpZGVudGl0eToKQFF1YW50dW1PWjU2NgoKVGhlIGRvb3IgaXMgbm90IGxvY2tlZC4KQnV0IG5vYm9keSBjYW4gcHJvbWlzZSB3aG8gd2lsbCBrbm9jay4KCmUtS25vY2ttYXRlIE9TIDAuOQpFTkQgT0YgU0VBUkNILgo="
+sys.stdout.write(base64.b64decode(payload).decode("utf-8"))
+'
+        fi
+        unset sequence
+    fi
+
     setsid cttyhack login allelse
     log "ALLELSE session ended"
     shutdown_clean
